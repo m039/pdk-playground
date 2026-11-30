@@ -80,7 +80,9 @@ inline void i2c_init(uint8_t *data, uint8_t length)
     /* Wake-up from stopsys enabled ONLY for SCL and SDA:
        any toggle on these pins wakes the CPU. All other pins must not. */
     PADIER = SCL_BIT | SDA_BIT;
+    #if defined(PFS154)
     PBDIER = 0x00; /* Port B must not wake the MCU */
+    #endif
 
     /* Fast wake-up: reduces oscillator warm-up time upon wake-up */
     MISC |= MISC_FAST_WAKEUP_ENABLE;
